@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LessonPath, type UnitData } from "@/components/learn/lesson-path";
 import { InstallPrompt } from "@/components/install-prompt";
 import { apiFetch, RedirectingError } from "@/lib/api-fetch";
+import { scrollToActiveLesson } from "@/lib/scroll-to-active";
 
 interface SectionData {
   id: string;
@@ -29,6 +30,16 @@ export default function LearnPage() {
         if (!(e instanceof RedirectingError)) setError(true);
       });
   }, []);
+
+  // Once the path is on screen, jump to the lesson to do next instead of leaving the
+  // learner at the top of the course. Only once per visit, so it never fights their own
+  // scrolling.
+  const scrolled = useRef(false);
+  useEffect(() => {
+    if (!data || scrolled.current) return;
+    scrolled.current = true;
+    scrollToActiveLesson(document);
+  }, [data]);
 
   if (error) {
     return (

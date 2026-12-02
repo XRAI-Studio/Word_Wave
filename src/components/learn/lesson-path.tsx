@@ -2,6 +2,7 @@
 
 import { Check, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ACTIVE_LESSON_ATTR } from "@/lib/scroll-to-active";
 
 export interface UnitData {
   id: string;
@@ -44,7 +45,12 @@ export function LessonPath({
           const offset = WEAVE[i % WEAVE.length] * 44 * (unitNumber % 2 === 0 ? -1 : 1);
 
           return (
-            <li key={lesson.id} style={{ transform: `translateX(${offset}px)` }}>
+            <li
+              key={lesson.id}
+              style={{ transform: `translateX(${offset}px)` }}
+              // The learn page scrolls this lesson into view when it loads (scroll-to-active.ts).
+              {...(state === "active" ? { [ACTIVE_LESSON_ATTR]: "" } : {})}
+            >
               <div className="relative flex flex-col items-center">
                 {state === "active" && (
                   <span
