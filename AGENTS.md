@@ -6,14 +6,15 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 # Word Wave: rules for agents
 
-A Travel Schooling class (game slug `wordwave`, hostname `wordwave.travelschooling.com`).
+A Travel Schooling class (game slug `wordwave`, hostname `rootsandromance.travelschooling.com`;
+`wordwave.travelschooling.com` forwards to it).
 It conforms to the class standard in `travelschooling-portal/docs/class-standard.md`.
 Phase 5 work order and log: `docs/plans/2026-09-25-class-standard-phase5.md` and
 `-log.md`. `PLAN.md` and `PLAN-REVIEW-LOG.md` are the app's original build history.
 
 Rules:
 - Learners see the name "Roots and Romance" (owner decision 2027-01-01). Never show "WordWave" or
-  "Word Wave" on screen; the slug, hostname, schema, role and storage keys stay `wordwave`.
+  "Word Wave" on screen; the slug, schema, role and storage keys stay `wordwave`.
 - There is no local sign-in. Every API route calls `requireUser` or
   `requireActiveCourse` from `src/lib/auth.ts` before anything else
   (`tests/api-routes-auth.test.ts` enforces it).

@@ -71,10 +71,10 @@ describe("error mapping", () => {
   });
 
   it("sends server components to the portal login or waiting page", () => {
-    expect(portalRedirectFor(new UnauthorizedError(), "https://wordwave.travelschooling.com")).toBe(
-      "https://class.travelschooling.com/login?next=https%3A%2F%2Fwordwave.travelschooling.com%2F"
+    expect(portalRedirectFor(new UnauthorizedError(), "https://rootsandromance.travelschooling.com")).toBe(
+      "https://class.travelschooling.com/login?next=https%3A%2F%2Frootsandromance.travelschooling.com%2F"
     );
-    expect(portalRedirectFor(new PendingError(), "https://wordwave.travelschooling.com")).toBe(
+    expect(portalRedirectFor(new PendingError(), "https://rootsandromance.travelschooling.com")).toBe(
       "https://class.travelschooling.com/waiting"
     );
     expect(portalRedirectFor(new NoActiveCourseError(), "x")).toBeNull();

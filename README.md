@@ -1,7 +1,7 @@
 # Roots and Romance
 
 Learners see the name **Roots and Romance**. It was called WordWave until January 2027, and the
-internal names keep that word on purpose: repository `Word_Wave`, game slug, hostname, database
+internal names keep that word on purpose: repository `Word_Wave`, game slug, Vercel project, database
 schema and browser storage keys. Changing those would break links or saved progress.
 
 A Duolingo-style language learning app, and a Travel Schooling class (game slug
@@ -10,8 +10,8 @@ A Duolingo-style language learning app, and a Travel Schooling class (game slug
 Courses, lesson progress and the spaced-repetition schedule live in Postgres, in schema
 `wordwave` of the portal's Supabase project.
 
-Live at https://wordwave.travelschooling.com (the old address, scottmacscott.com,
-redirects there). Also listed on the MacScott showcase (`macscott.json`).
+Live at https://rootsandromance.travelschooling.com (the earlier addresses,
+wordwave.travelschooling.com and scottmacscott.com, forward there). Also listed on the MacScott showcase (`macscott.json`).
 
 Ships with two courses for English speakers (counts from the seed):
 
