@@ -18,9 +18,9 @@ export function Sidebar() {
   const pathname = usePathname() ?? "";
   return (
     <aside className="hidden sm:flex flex-col gap-2 border-r border-line bg-surface px-3 py-6 w-16 lg:w-56 shrink-0">
-      <Link href="/learn" className="mb-6 px-2 font-display text-2xl font-extrabold text-brand-ink">
-        <span className="lg:hidden">W</span>
-        <span className="hidden lg:inline">WordWave</span>
+      <Link href="/learn" className="mb-6 px-2 font-display text-2xl leading-tight font-extrabold text-brand-ink">
+        <span className="lg:hidden">R</span>
+        <span className="hidden lg:inline">Roots and Romance</span>
       </Link>
       {items.map(({ href, label, icon: Icon }) => {
         const active = pathname.startsWith(href);

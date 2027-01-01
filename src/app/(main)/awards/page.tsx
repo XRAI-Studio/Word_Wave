@@ -11,7 +11,7 @@ export default function AwardsPage() {
       href: `${PORTAL}/achievements`,
       icon: <Award className="size-6 text-saffron-ink" aria-hidden />,
       title: "Achievements",
-      body: "Word Wave's badges sit alongside every other class's.",
+      body: "Roots and Romance badges sit alongside every other class's.",
     },
     {
       href: `${PORTAL}/shop`,

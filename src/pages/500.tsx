@@ -14,7 +14,7 @@ export default function ServerError() {
       <Head>
         <script dangerouslySetInnerHTML={{ __html: THEME_HEAD_SCRIPT }} />
         <style dangerouslySetInnerHTML={{ __html: ERROR_PAGE_STYLE }} />
-        <title>Something went wrong · WordWave</title>
+        <title>Something went wrong · Roots and Romance</title>
       </Head>
       <main>
         <h1>Something went wrong</h1>
