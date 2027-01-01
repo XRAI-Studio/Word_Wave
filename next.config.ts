@@ -8,7 +8,7 @@ export const SECURITY_HEADERS = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
 ];
 
-export const NEW_HOST = "https://wordwave.travelschooling.com";
+export const NEW_HOST = "https://rootsandromance.travelschooling.com";
 
 /**
  * The old address. Hostinger still auto-deploys `master` to scottmacscott.com, so this
@@ -18,17 +18,42 @@ export const NEW_HOST = "https://wordwave.travelschooling.com";
  */
 export const OLD_HOSTS = ["scottmacscott.com", "www.scottmacscott.com"];
 
+/**
+ * The class's address until January 2027. It stays on the same Vercel project and forwards
+ * pages for good, so old links and home-screen icons keep working. Three differences from
+ * OLD_HOSTS:
+ * - `/api/` and `/_next/` are not forwarded, so a lesson that was already open at the old
+ *   address when this shipped can still save (its calls are same-origin, and a forward to
+ *   another origin would be blocked by the browser).
+ * - The quiz pages (`/lesson/…`, `/review/session`) still open at the old address too. Answers
+ *   kept across a portal sign-in sit in that origin's sessionStorage, and only the same page
+ *   there can send them (`src/components/pending-recovery.tsx`). Leaving the quiz goes to
+ *   `/learn`, which forwards.
+ * - The forward is temporary (307). Browsers remember a permanent one, which would make
+ *   going back hard. Once the new address has settled, set `permanent` to true and forward
+ *   the quiz pages as well.
+ */
+export const PREVIOUS_CLASS_HOST = "wordwave.travelschooling.com";
+
 const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/(.*)", headers: SECURITY_HEADERS }];
   },
   async redirects() {
-    return OLD_HOSTS.map((host) => ({
-      source: "/:path*",
-      has: [{ type: "host" as const, value: host }],
-      destination: `${NEW_HOST}/:path*`,
-      permanent: true,
-    }));
+    return [
+      ...OLD_HOSTS.map((host) => ({
+        source: "/:path*",
+        has: [{ type: "host" as const, value: host }],
+        destination: `${NEW_HOST}/:path*`,
+        permanent: true,
+      })),
+      {
+        source: "/:path((?!api/|_next/|lesson/|review/session).*)",
+        has: [{ type: "host" as const, value: PREVIOUS_CLASS_HOST }],
+        destination: `${NEW_HOST}/:path`,
+        permanent: false,
+      },
+    ];
   },
 };
 

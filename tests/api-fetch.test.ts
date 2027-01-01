@@ -1,12 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
 import { apiFetch, authRedirectTarget, RedirectingError } from "@/lib/api-fetch";
 
-const HERE = "https://wordwave.travelschooling.com/lesson/L1";
+const HERE = "https://rootsandromance.travelschooling.com/lesson/L1";
 
 describe("apiFetch (work order criterion 21)", () => {
   it("maps 401 to the portal login with this page as next, 403 to the waiting page", () => {
     expect(authRedirectTarget(401, HERE)).toBe(
-      "https://class.travelschooling.com/login?next=https%3A%2F%2Fwordwave.travelschooling.com%2Flesson%2FL1"
+      "https://class.travelschooling.com/login?next=https%3A%2F%2Frootsandromance.travelschooling.com%2Flesson%2FL1"
     );
     expect(authRedirectTarget(403, HERE)).toBe("https://class.travelschooling.com/waiting");
     expect(authRedirectTarget(200, HERE)).toBeNull();

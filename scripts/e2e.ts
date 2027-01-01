@@ -175,10 +175,21 @@ async function gateInProductionMode() {
       const old = await getWithHost(port, "/learn?x=1", host);
       check(old.status === 308, `Host ${host} is redirected permanently (got ${old.status})`);
       check(
-        old.location === "https://wordwave.travelschooling.com/learn?x=1",
+        old.location === "https://rootsandromance.travelschooling.com/learn?x=1",
         `Host ${host} lands on the new host with path and query (got ${old.location})`
       );
     }
+    const previous = "wordwave.travelschooling.com";
+    for (const p of ["/", "/learn?x=1", "/review", "/profile"]) {
+      const old = await getWithHost(port, p, previous);
+      check(old.status === 307, `Host ${previous} forwards ${p} (got ${old.status})`);
+      check(
+        old.location === `https://rootsandromance.travelschooling.com${p}`,
+        `Host ${previous} keeps the path and query of ${p} (got ${old.location})`
+      );
+    }
+    const stillServed = await getWithHost(port, "/api/user", previous);
+    check(stillServed.status === 401, `Host ${previous} still answers the API itself (got ${stillServed.status})`);
 
     const icon = await get("/icon-192.png");
     check(icon.status === 200, `static asset /icon-192.png is 200 (got ${icon.status})`);
