@@ -180,7 +180,7 @@ async function gateInProductionMode() {
       );
     }
     const previous = "wordwave.travelschooling.com";
-    for (const p of ["/", "/learn?x=1", "/lesson/abc", "/review/session"]) {
+    for (const p of ["/", "/learn?x=1", "/review", "/profile"]) {
       const old = await getWithHost(port, p, previous);
       check(old.status === 307, `Host ${previous} forwards ${p} (got ${old.status})`);
       check(
