@@ -1,4 +1,8 @@
-# WordWave
+# Roots and Romance
+
+Learners see the name **Roots and Romance**. It was called WordWave until January 2027, and the
+internal names keep that word on purpose: repository `Word_Wave`, game slug, hostname, database
+schema and browser storage keys. Changing those would break links or saved progress.
 
 A Duolingo-style language learning app, and a Travel Schooling class (game slug
 `wordwave`). Learners sign in with their school account at

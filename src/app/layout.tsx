@@ -22,10 +22,10 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
-  title: "WordWave — learn a language, five minutes at a time",
+  title: "Roots and Romance — learn a language, five minutes at a time",
   description: "Lessons, streaks, and spaced repetition — on your phone or PC.",
-  applicationName: "WordWave",
-  appleWebApp: { capable: true, statusBarStyle: "default", title: "WordWave" },
+  applicationName: "Roots and Romance",
+  appleWebApp: { capable: true, statusBarStyle: "default", title: "Roots and Romance" },
   icons: {
     icon: [{ url: "/icon-192.png", sizes: "192x192", type: "image/png" }],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],

@@ -87,8 +87,8 @@ export default function ProfilePage() {
       </div>
 
       <p className="mt-6 text-center text-sm text-ink-soft">
-        XP, streak and gems are shared across every Travel Schooling class. Your Word Wave
-        progress is saved to your school account.
+        XP, streak and gems are shared across every Travel Schooling class. Your Roots and
+        Romance progress is saved to your school account.
       </p>
 
       <a

@@ -48,7 +48,7 @@ export default function WelcomePage() {
         <HomeRoomButton />
       </div>
       <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-6 py-10">
-        <h1 className="font-display text-3xl font-extrabold text-brand-ink">Welcome to WordWave</h1>
+        <h1 className="font-display text-3xl font-extrabold text-brand-ink">Welcome to Roots and Romance</h1>
         <p className="mt-2 text-ink-soft">Which language do you want to learn?</p>
 
         <div className="mt-8 space-y-3" aria-busy={!courses}>
